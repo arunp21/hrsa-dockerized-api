@@ -1,0 +1,17 @@
+services:
+  api:
+    build:
+      context: .
+      target: build
+    volumes:
+      # Maps dev project into container
+      - ./:/usr/src/app
+      # Stops container node_modules from being overwritten
+      - /usr/src/app/node_modules
+    ports:
+      # using PORT from .env file with fallback
+      - "${PORT:-3000}:${PORT:-3000}"
+    environment:
+      - PORT=${PORT:-3000}
+      - NODE_ENV=development
+    command: npm run dev
